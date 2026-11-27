@@ -398,6 +398,222 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  /* ---------- Photo slideshow (shuffled, auto-advancing, swipeable) + full-screen lightbox ---------- */
+  // Photos come from an auto-generated manifest (e.g. assets/peak-pulse/photo-shoots/photos.js,
+  // built by scripts/build-photo-shoots.py). data-photo-base prefixes its root-relative paths.
+  document.querySelectorAll("[data-photo-slideshow]").forEach((slideshow) => {
+    const photos = (window.PEAK_PULSE_PHOTO_SHOOTS || []).slice();
+    const stage = slideshow.querySelector("[data-photo-slideshow-stage]");
+    const counter = slideshow.querySelector("[data-photo-slideshow-counter]");
+    if (!photos.length || !stage) return;
+
+    const base = slideshow.dataset.photoBase || "";
+    const total = photos.length;
+    const AUTOPLAY_MS = 3000;
+    const RESUME_MS = 5000;
+    const SWIPE_PX = 40;
+
+    for (let i = photos.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [photos[i], photos[j]] = [photos[j], photos[i]];
+    }
+
+    const slides = photos.map((photo) => {
+      const img = document.createElement("img");
+      img.className = "photo-slideshow-slide";
+      img.alt = photo.alt;
+      img.width = photo.width;
+      img.height = photo.height;
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.draggable = false;
+      stage.appendChild(img);
+      return img;
+    });
+
+    let current = 0;
+    let timer = null;
+    let resumeTimer = null;
+    let hovering = false;
+    let inView = false;
+    let lightboxOpen = false;
+
+    // Only the current and next slides get a src, so the rest load on demand.
+    const loadSlide = (i) => {
+      if (!slides[i].src) slides[i].src = base + photos[i].slide;
+    };
+
+    const show = (i) => {
+      current = (i + total) % total;
+      loadSlide(current);
+      loadSlide((current + 1) % total);
+      slides.forEach((img, idx) => {
+        img.classList.toggle("active", idx === current);
+        img.setAttribute("aria-hidden", idx === current ? "false" : "true");
+      });
+      if (counter) counter.textContent = `${current + 1} / ${total}`;
+    };
+
+    const syncAutoplay = () => {
+      const canPlay = inView && !hovering && !lightboxOpen && !resumeTimer && !document.hidden;
+      if (canPlay && !timer) {
+        timer = setInterval(() => show(current + 1), AUTOPLAY_MS);
+      } else if (!canPlay && timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    };
+
+    // Manual interaction pauses autoplay, which resumes a few seconds later.
+    const pauseForInteraction = () => {
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(() => {
+        resumeTimer = null;
+        syncAutoplay();
+      }, RESUME_MS);
+      syncAutoplay();
+    };
+
+    const step = (delta) => {
+      show(current + delta);
+      pauseForInteraction();
+    };
+
+    // Detects horizontal swipes; returns a guard so the click that may follow a swipe is ignored.
+    const addSwipe = (el, onSwipe) => {
+      let startX = 0;
+      let startY = 0;
+      let swipedAt = 0;
+      el.addEventListener("touchstart", (e) => {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        swipedAt = 0;
+      }, { passive: true });
+      el.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > SWIPE_PX && Math.abs(dx) > Math.abs(dy)) {
+          swipedAt = Date.now();
+          onSwipe(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+      return () => Date.now() - swipedAt < 400;
+    };
+
+    slideshow.querySelector("[data-photo-slideshow-prev]")?.addEventListener("click", () => step(-1));
+    slideshow.querySelector("[data-photo-slideshow-next]")?.addEventListener("click", () => step(1));
+    const justSwipedSlideshow = addSwipe(slideshow, step);
+
+    slideshow.addEventListener("pointerenter", (e) => {
+      if (e.pointerType !== "mouse") return;
+      hovering = true;
+      syncAutoplay();
+    });
+    slideshow.addEventListener("pointerleave", (e) => {
+      if (e.pointerType !== "mouse") return;
+      hovering = false;
+      syncAutoplay();
+    });
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        inView = entries[0].isIntersecting;
+        syncAutoplay();
+      }, { threshold: 0.3 }).observe(slideshow);
+    } else {
+      inView = true;
+    }
+    document.addEventListener("visibilitychange", syncAutoplay);
+
+    /* Full-screen lightbox (reuses the .media-lightbox styles) */
+    const lightbox = document.createElement("div");
+    lightbox.className = "media-lightbox media-lightbox-full";
+    lightbox.setAttribute("role", "dialog");
+    lightbox.setAttribute("aria-modal", "true");
+    lightbox.setAttribute("aria-label", "Photo viewer");
+    lightbox.innerHTML = `
+      <button type="button" class="media-lightbox-close" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <button type="button" class="media-lightbox-arrow media-lightbox-prev" aria-label="Previous photo">
+        <svg width="18" height="18" viewBox="0 0 12 12" fill="none"><path d="M8 2L3 6l5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="media-lightbox-content"><img alt="" draggable="false"></div>
+      <button type="button" class="media-lightbox-arrow media-lightbox-next" aria-label="Next photo">
+        <svg width="18" height="18" viewBox="0 0 12 12" fill="none"><path d="M4 2l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="media-lightbox-counter"></span>
+    `;
+    document.body.appendChild(lightbox);
+
+    const lightboxImg = lightbox.querySelector(".media-lightbox-content img");
+    const lightboxCounter = lightbox.querySelector(".media-lightbox-counter");
+    const lightboxClose = lightbox.querySelector(".media-lightbox-close");
+    let lightboxIndex = 0;
+    let lastFocus = null;
+
+    const renderLightbox = (i) => {
+      lightboxIndex = (i + total) % total;
+      const photo = photos[lightboxIndex];
+      // Show the (usually cached) slideshow size instantly, then swap in the full-res file.
+      lightboxImg.src = base + photo.slide;
+      lightboxImg.alt = photo.alt;
+      const full = new Image();
+      full.onload = () => {
+        if (photos[lightboxIndex] === photo) lightboxImg.src = full.src;
+      };
+      full.src = base + photo.full;
+      new Image().src = base + photos[(lightboxIndex + 1) % total].full;
+      lightboxCounter.textContent = `${lightboxIndex + 1} / ${total}`;
+    };
+
+    const openLightbox = (i) => {
+      lastFocus = document.activeElement;
+      lightboxOpen = true;
+      syncAutoplay();
+      renderLightbox(i);
+      lightbox.classList.add("open");
+      document.body.classList.add("lightbox-open");
+      lightboxClose.focus();
+    };
+
+    const closeLightbox = () => {
+      lightbox.classList.remove("open");
+      document.body.classList.remove("lightbox-open");
+      lightboxOpen = false;
+      show(lightboxIndex);
+      pauseForInteraction();
+      lastFocus?.focus();
+    };
+
+    stage.addEventListener("click", () => {
+      if (justSwipedSlideshow()) return;
+      openLightbox(current);
+    });
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.querySelector(".media-lightbox-prev").addEventListener("click", () => renderLightbox(lightboxIndex - 1));
+    lightbox.querySelector(".media-lightbox-next").addEventListener("click", () => renderLightbox(lightboxIndex + 1));
+    const justSwipedLightbox = addSwipe(lightbox, (delta) => renderLightbox(lightboxIndex + delta));
+    lightbox.addEventListener("click", (e) => {
+      if (justSwipedLightbox()) return;
+      if (e.target === lightbox || e.target.classList.contains("media-lightbox-content")) closeLightbox();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (lightboxOpen) {
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowRight") renderLightbox(lightboxIndex + 1);
+        if (e.key === "ArrowLeft") renderLightbox(lightboxIndex - 1);
+        return;
+      }
+      if (!inView || e.target.closest("input, textarea, select")) return;
+      if (e.key === "ArrowRight") step(1);
+      if (e.key === "ArrowLeft") step(-1);
+    });
+
+    show(0);
+  });
+
   /* ---------- Autoplay-on-view videos with click-to-unmute ---------- */
   const autoplayWraps = document.querySelectorAll(".video-autoplay-wrap");
 
