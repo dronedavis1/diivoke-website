@@ -76,12 +76,12 @@
 <!-- ============ VIDEO SHOWCASE ============ -->
 <section class="container case-video-showcase">
   <div class="video-tabs" data-video-category-tabs role="tablist" aria-label="Select a Peak Pulse video category">
-    <button type="button" class="video-tab" role="tab" aria-selected="false" data-category-tab="photo-shoots">Photo Shoots</button>
-    <button type="button" class="video-tab active" role="tab" aria-selected="true" data-category-tab="merch-drops">Merch Drops</button>
+    <button type="button" class="video-tab active" role="tab" aria-selected="true" data-category-tab="photo-shoots">Photo Shoots</button>
+    <button type="button" class="video-tab" role="tab" aria-selected="false" data-category-tab="merch-drops">Merch Drops</button>
     <button type="button" class="video-tab" role="tab" aria-selected="false" data-category-tab="promotional">Promotional</button>
   </div>
 
-  <div class="photo-grid-section" data-photo-grid-group="photo-shoots">
+  <div class="photo-grid-section active" data-photo-grid-group="photo-shoots">
     <div class="photo-slideshow" data-photo-slideshow data-photo-base="../" role="region" aria-roledescription="carousel" aria-label="Peak Pulse photo shoots">
       <div class="photo-slideshow-stage" data-photo-slideshow-stage aria-live="polite"></div>
       <button type="button" class="photo-slideshow-arrow photo-slideshow-prev" data-photo-slideshow-prev aria-label="Previous photo">
@@ -95,7 +95,7 @@
     <p class="video-grid-caption">Lululemon x Peak Pulse elite racing top collab, Savannah Southern Half Marathon.</p>
   </div>
 
-  <div class="video-sub-tabs active" data-video-sub-group="merch-drops">
+  <div class="video-sub-tabs" data-video-sub-group="merch-drops">
     <button type="button" class="video-sub-tab active" role="tab" aria-selected="true"
       data-video-src="../assets/videos/peak-pulse-hoodie-video-feb-2026.mp4"
       data-video-poster="../assets/images/project-peak-pulse-hoodie-video-feb-2026-placeholder.jpg"
@@ -117,7 +117,7 @@
       data-video-caption="Promotional 002">Promotional 002</button>
   </div>
 
-  <div class="video-tab-player-wrap video-autoplay-wrap">
+  <div class="video-tab-player-wrap video-autoplay-wrap is-hidden">
     <video muted loop playsinline poster="../assets/images/project-peak-pulse-hoodie-video-feb-2026-placeholder.jpg" data-video-tab-player>
       <source src="../assets/videos/peak-pulse-hoodie-video-feb-2026.mp4" type="video/mp4">
     </video>
@@ -127,7 +127,7 @@
     </button>
   </div>
 
-  <h3 class="video-tab-caption" data-video-tab-caption>Merch Drops 001</h3>
+  <h3 class="video-tab-caption is-hidden" data-video-tab-caption>Merch Drops 001</h3>
 </section>
 
 <!-- ============ CASE BODY ============ -->
