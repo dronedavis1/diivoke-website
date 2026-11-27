@@ -6,118 +6,135 @@ window.PEAK_PULSE_PHOTO_SHOOTS = [
     "slide": "assets/peak-pulse/photo-shoots/slide/bw-nov-2026-25.webp",
     "width": 1800,
     "height": 2400,
-    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon (black and white), photo 1"
+    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon (black and white), photo 1",
+    "bw": true
   },
   {
     "full": "assets/peak-pulse/photo-shoots/full/bw-nov-2026-28.webp",
     "slide": "assets/peak-pulse/photo-shoots/slide/bw-nov-2026-28.webp",
     "width": 1800,
     "height": 2400,
-    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon (black and white), photo 2"
+    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon (black and white), photo 2",
+    "bw": true
   },
   {
     "full": "assets/peak-pulse/photo-shoots/full/bw-nov-2026-30.webp",
     "slide": "assets/peak-pulse/photo-shoots/slide/bw-nov-2026-30.webp",
     "width": 1800,
     "height": 2400,
-    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon (black and white), photo 3"
+    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon (black and white), photo 3",
+    "bw": true
   },
   {
     "full": "assets/peak-pulse/photo-shoots/full/bw-nov-2026-39.webp",
     "slide": "assets/peak-pulse/photo-shoots/slide/bw-nov-2026-39.webp",
     "width": 1800,
     "height": 2400,
-    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon (black and white), photo 4"
+    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon (black and white), photo 4",
+    "bw": true
   },
   {
     "full": "assets/peak-pulse/photo-shoots/full/bw-nov-2026-8.webp",
     "slide": "assets/peak-pulse/photo-shoots/slide/bw-nov-2026-8.webp",
     "width": 1800,
     "height": 2400,
-    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon (black and white), photo 5"
+    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon (black and white), photo 5",
+    "bw": true
   },
   {
     "full": "assets/peak-pulse/photo-shoots/full/nov-2026-10.webp",
     "slide": "assets/peak-pulse/photo-shoots/slide/nov-2026-10.webp",
     "width": 2400,
     "height": 2400,
-    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon, photo 6"
+    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon, photo 6",
+    "bw": false
   },
   {
     "full": "assets/peak-pulse/photo-shoots/full/nov-2026-11.webp",
     "slide": "assets/peak-pulse/photo-shoots/slide/nov-2026-11.webp",
     "width": 1800,
     "height": 2400,
-    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon, photo 7"
+    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon, photo 7",
+    "bw": false
   },
   {
     "full": "assets/peak-pulse/photo-shoots/full/nov-2026-17.webp",
     "slide": "assets/peak-pulse/photo-shoots/slide/nov-2026-17.webp",
     "width": 1800,
     "height": 2400,
-    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon, photo 8"
+    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon, photo 8",
+    "bw": false
   },
   {
     "full": "assets/peak-pulse/photo-shoots/full/nov-2026-2.webp",
     "slide": "assets/peak-pulse/photo-shoots/slide/nov-2026-2.webp",
     "width": 1800,
     "height": 2400,
-    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon, photo 9"
+    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon, photo 9",
+    "bw": false
   },
   {
     "full": "assets/peak-pulse/photo-shoots/full/nov-2026-20.webp",
     "slide": "assets/peak-pulse/photo-shoots/slide/nov-2026-20.webp",
     "width": 1800,
     "height": 2400,
-    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon, photo 10"
+    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon, photo 10",
+    "bw": false
   },
   {
     "full": "assets/peak-pulse/photo-shoots/full/nov-2026-23.webp",
     "slide": "assets/peak-pulse/photo-shoots/slide/nov-2026-23.webp",
     "width": 1800,
     "height": 2400,
-    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon, photo 11"
+    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon, photo 11",
+    "bw": false
   },
   {
     "full": "assets/peak-pulse/photo-shoots/full/nov-2026-24.webp",
     "slide": "assets/peak-pulse/photo-shoots/slide/nov-2026-24.webp",
     "width": 1800,
     "height": 2400,
-    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon, photo 12"
+    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon, photo 12",
+    "bw": false
   },
   {
     "full": "assets/peak-pulse/photo-shoots/full/nov-2026-28.webp",
     "slide": "assets/peak-pulse/photo-shoots/slide/nov-2026-28.webp",
     "width": 1800,
     "height": 2400,
-    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon, photo 13"
+    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon, photo 13",
+    "bw": false
   },
   {
     "full": "assets/peak-pulse/photo-shoots/full/nov-2026-29.webp",
     "slide": "assets/peak-pulse/photo-shoots/slide/nov-2026-29.webp",
     "width": 1800,
     "height": 2400,
-    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon, photo 14"
+    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon, photo 14",
+    "bw": false
   },
   {
     "full": "assets/peak-pulse/photo-shoots/full/nov-2026-3-2.webp",
     "slide": "assets/peak-pulse/photo-shoots/slide/nov-2026-3-2.webp",
     "width": 1800,
     "height": 2400,
-    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon, photo 15"
+    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon, photo 15",
+    "bw": false
   },
   {
     "full": "assets/peak-pulse/photo-shoots/full/nov-2026-6.webp",
     "slide": "assets/peak-pulse/photo-shoots/slide/nov-2026-6.webp",
     "width": 1800,
     "height": 2400,
-    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon, photo 16"
+    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon, photo 16",
+    "bw": false
   },
   {
     "full": "assets/peak-pulse/photo-shoots/full/nov-2026-8.webp",
     "slide": "assets/peak-pulse/photo-shoots/slide/nov-2026-8.webp",
     "width": 1800,
     "height": 2400,
-    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon, photo 17"
+    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon, photo 17",
+    "bw": false
   }
 ];

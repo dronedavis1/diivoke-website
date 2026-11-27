@@ -402,7 +402,28 @@ document.addEventListener("DOMContentLoaded", () => {
   // Photos come from an auto-generated manifest (e.g. assets/peak-pulse/photo-shoots/photos.js,
   // built by scripts/build-photo-shoots.py). data-photo-base prefixes its root-relative paths.
   document.querySelectorAll("[data-photo-slideshow]").forEach((slideshow) => {
-    const photos = (window.PEAK_PULSE_PHOTO_SHOOTS || []).slice();
+    const shuffle = (list) => {
+      const out = list.slice();
+      for (let i = out.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [out[i], out[j]] = [out[j], out[i]];
+      }
+      return out;
+    };
+
+    // Random order on every load, but no two black-and-white photos back to back (including
+    // across the loop from last to first): each B&W photo takes its own gap between colour ones.
+    const spreadBlackAndWhite = (list) => {
+      const color = shuffle(list.filter((p) => !p.bw));
+      const bw = shuffle(list.filter((p) => p.bw));
+      if (bw.length > color.length) return shuffle(list);
+      const gaps = shuffle(color.map((_, i) => i)).slice(0, bw.length);
+      const spread = color.flatMap((p, i) => (gaps.includes(i) ? [p, bw[gaps.indexOf(i)]] : [p]));
+      const offset = Math.floor(Math.random() * spread.length);
+      return spread.slice(offset).concat(spread.slice(0, offset));
+    };
+
+    const photos = spreadBlackAndWhite(window.PEAK_PULSE_PHOTO_SHOOTS || []);
     const stage = slideshow.querySelector("[data-photo-slideshow-stage]");
     const counter = slideshow.querySelector("[data-photo-slideshow-counter]");
     if (!photos.length || !stage) return;
@@ -412,11 +433,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const AUTOPLAY_MS = 3000;
     const RESUME_MS = 5000;
     const SWIPE_PX = 40;
-
-    for (let i = photos.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [photos[i], photos[j]] = [photos[j], photos[i]];
-    }
 
     const slides = photos.map((photo) => {
       const img = document.createElement("img");

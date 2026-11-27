@@ -64,12 +64,14 @@ def main():
                 img = img.convert("RGB")
             dims = {size: save_webp(img, OUT / size / f"{slug}.webp", edge) for size, edge in SIZES.items()}
         w, h = dims["full"]
+        bw = "-bw-" in f"-{slug}-"
         photos.append({
             "full": f"assets/peak-pulse/photo-shoots/full/{slug}.webp",
             "slide": f"assets/peak-pulse/photo-shoots/slide/{slug}.webp",
             "width": w,
             "height": h,
-            "alt": f"{ALT}{' (black and white)' if '-bw-' in f'-{slug}-' else ''}, photo {i}",
+            "alt": f"{ALT}{' (black and white)' if bw else ''}, photo {i}",
+            "bw": bw,
         })
         print(f"{src.name} -> {slug}.webp {w}x{h}")
 
