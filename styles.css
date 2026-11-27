@@ -218,6 +218,7 @@ input, textarea {
   left: 50%;
   transform: translateX(-50%);
   top: 0;
+  z-index: 101; /* above the sticky .nav bar so the logo link is clickable */
   background: var(--bg);
   padding: 18px 28px;
   border: 1px solid var(--border);
