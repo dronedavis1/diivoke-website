@@ -119,12 +119,5 @@ window.PEAK_PULSE_PHOTO_SHOOTS = [
     "width": 1800,
     "height": 2400,
     "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon, photo 17"
-  },
-  {
-    "full": "assets/peak-pulse/photo-shoots/full/nov-2026.webp",
-    "slide": "assets/peak-pulse/photo-shoots/slide/nov-2026.webp",
-    "width": 1603,
-    "height": 2400,
-    "alt": "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon, photo 18"
   }
 ];

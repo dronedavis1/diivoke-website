@@ -23,6 +23,8 @@ SRC = Path(sys.argv[1] if len(sys.argv) > 1 else "~/Desktop/Track Photos for Web
 SIZES = {"full": 2400, "slide": 1200}
 QUALITY = 82
 MAX_BYTES = 5 * 1024 * 1024
+# Source files to leave off the site (matched by file name).
+EXCLUDE = {"PP Lulu Elite Racer Top Photos November 10 2026.jpg"}
 ALT = "Lululemon x Peak Pulse elite racing top, Savannah Southern Half Marathon"
 
 
@@ -44,7 +46,10 @@ def save_webp(img, dest, long_edge):
 
 
 def main():
-    sources = sorted(p for p in SRC.iterdir() if p.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"})
+    sources = sorted(
+        p for p in SRC.iterdir()
+        if p.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"} and p.name not in EXCLUDE
+    )
     if not sources:
         sys.exit(f"No images found in {SRC}")
     for size in SIZES:

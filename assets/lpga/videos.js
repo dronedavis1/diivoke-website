@@ -3,23 +3,9 @@
 window.LPGA_VIDEOS = {
   "frames": [
     {
-      "title": "Bridge",
-      "src": "assets/lpga/frames/bridge.mp4",
-      "poster": "assets/lpga/frames/posters/bridge.jpg",
-      "width": 1920,
-      "height": 1080
-    },
-    {
       "title": "Chiara Tamburlini",
       "src": "assets/lpga/frames/chiara-tamburlini.mp4",
       "poster": "assets/lpga/frames/posters/chiara-tamburlini.jpg",
-      "width": 1920,
-      "height": 1080
-    },
-    {
-      "title": "Crossing",
-      "src": "assets/lpga/frames/crossing.mp4",
-      "poster": "assets/lpga/frames/posters/crossing.jpg",
       "width": 1920,
       "height": 1080
     },
@@ -31,6 +17,13 @@ window.LPGA_VIDEOS = {
       "height": 1080
     },
     {
+      "title": "Bridge",
+      "src": "assets/lpga/frames/bridge.mp4",
+      "poster": "assets/lpga/frames/posters/bridge.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
       "title": "Focus",
       "src": "assets/lpga/frames/focus.mp4",
       "poster": "assets/lpga/frames/posters/focus.jpg",
@@ -38,9 +31,16 @@ window.LPGA_VIDEOS = {
       "height": 1080
     },
     {
-      "title": "Patience",
-      "src": "assets/lpga/frames/patience.mp4",
-      "poster": "assets/lpga/frames/posters/patience.jpg",
+      "title": "Crossing",
+      "src": "assets/lpga/frames/crossing.mp4",
+      "poster": "assets/lpga/frames/posters/crossing.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "title": "Tee Off",
+      "src": "assets/lpga/frames/tee-off.mp4",
+      "poster": "assets/lpga/frames/posters/tee-off.jpg",
       "width": 1920,
       "height": 1080
     },
@@ -66,13 +66,6 @@ window.LPGA_VIDEOS = {
       "height": 1080
     },
     {
-      "title": "Tee Off",
-      "src": "assets/lpga/frames/tee-off.mp4",
-      "poster": "assets/lpga/frames/posters/tee-off.jpg",
-      "width": 1920,
-      "height": 1080
-    },
-    {
       "title": "Victorious",
       "src": "assets/lpga/frames/victorious.mp4",
       "poster": "assets/lpga/frames/posters/victorious.jpg",
@@ -83,6 +76,13 @@ window.LPGA_VIDEOS = {
       "title": "Warmup",
       "src": "assets/lpga/frames/warmup.mp4",
       "poster": "assets/lpga/frames/posters/warmup.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "title": "Patience",
+      "src": "assets/lpga/frames/patience.mp4",
+      "poster": "assets/lpga/frames/posters/patience.jpg",
       "width": 1920,
       "height": 1080
     }

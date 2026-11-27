@@ -1542,6 +1542,15 @@ input, textarea {
   padding: 56px 0 0;
 }
 
+/* Tighter hero-to-tabs spacing (e.g. LPGA page) */
+.case-hero.case-hero-tight {
+  padding-bottom: 0;
+}
+
+.case-video-showcase.case-video-showcase-tight {
+  padding-top: 28px;
+}
+
 .video-tabs {
   display: flex;
   flex-wrap: wrap;
