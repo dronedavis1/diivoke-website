@@ -676,8 +676,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const go = (delta) => {
         video.pause();
         render(index + delta);
-        if (withSound || inView) play();
-        else video.removeAttribute("src");
+        play();
       };
 
       if (withSound) {
@@ -721,21 +720,19 @@ document.addEventListener("DOMContentLoaded", () => {
         if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
       }, { passive: true });
 
-      // Silent reels autoplay while visible and pause off-screen; sound reels keep playing.
+      // Tracks visibility so the keyboard arrows only drive the reel on screen.
       if ("IntersectionObserver" in window) {
         new IntersectionObserver((entries) => {
           inView = entries[0].isIntersecting;
-          if (withSound || !reel.classList.contains("active")) return;
-          if (inView) play();
-          else pause();
-        }, { rootMargin: "200px 0px" }).observe(stage);
-      } else if (!withSound) {
+        }).observe(stage);
+      } else {
         inView = true;
-        if (reel.classList.contains("active")) play();
       }
 
       render(0);
       if (withSound) reel.classList.add("is-paused");
+      // Silent reels simply autoplay, muted and looped.
+      else if (reel.classList.contains("active")) play();
       reels[key] = { reel, play, pause, go, isActive: () => reel.classList.contains("active"), isInView: () => inView };
     });
 
