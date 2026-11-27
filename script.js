@@ -614,6 +614,157 @@ document.addEventListener("DOMContentLoaded", () => {
     show(0);
   });
 
+  /* ---------- One-at-a-time video reels (e.g. LPGA "Frames" / "1-Hour Turnarounds") ---------- */
+  // Videos come from an auto-generated manifest (assets/lpga/videos.js, built by
+  // scripts/build-lpga-videos.py). Reels with data-reel-sound play with full audio and are
+  // never muted: playback starts from a click, and a play button shows if the browser blocks it.
+  const reelEls = document.querySelectorAll("[data-video-reel]");
+  const reelTabs = document.querySelectorAll("[data-reel-tab]");
+
+  if (reelEls.length && window.LPGA_VIDEOS) {
+    const reels = {};
+
+    reelEls.forEach((reel) => {
+      const key = reel.dataset.videoReel;
+      const items = window.LPGA_VIDEOS[key] || [];
+      const video = reel.querySelector("[data-reel-video]");
+      const stage = video ? video.closest(".video-reel-stage") : null;
+      if (!items.length || !video || !stage) return;
+
+      const base = reel.dataset.reelBase || "";
+      const withSound = reel.hasAttribute("data-reel-sound");
+      const title = reel.querySelector("[data-reel-title]");
+      const counters = reel.querySelectorAll("[data-reel-counter]");
+      const volume = reel.querySelector("[data-reel-volume]");
+      const fullscreenBtn = reel.querySelector("[data-reel-fullscreen]");
+      const fullscreenTarget = reel.querySelector("[data-reel-fullscreen-target]") || stage;
+      let index = 0;
+      let inView = false;
+
+      video.muted = !withSound;
+      video.defaultMuted = !withSound;
+      video.loop = true;
+
+      const render = (i) => {
+        index = (i + items.length) % items.length;
+        const item = items[index];
+        video.poster = base + item.poster;
+        if (title) title.textContent = item.title;
+        counters.forEach((c) => (c.textContent = `${index + 1} / ${items.length}`));
+      };
+
+      // Sets the source only when needed, so videos load on demand.
+      const attach = () => {
+        const src = base + items[index].src;
+        if (video.getAttribute("src") !== src) video.src = src;
+      };
+
+      const play = () => {
+        attach();
+        video.muted = !withSound;
+        const attempt = video.play();
+        if (attempt) {
+          attempt.catch(() => {
+            // Autoplay with sound was blocked: show the play button, never fall back to muted.
+            if (withSound) reel.classList.add("is-paused");
+          });
+        }
+      };
+
+      const pause = () => video.pause();
+
+      const go = (delta) => {
+        video.pause();
+        render(index + delta);
+        if (withSound || inView) play();
+        else video.removeAttribute("src");
+      };
+
+      if (withSound) {
+        video.addEventListener("play", () => reel.classList.remove("is-paused"));
+        video.addEventListener("pause", () => reel.classList.add("is-paused"));
+        reel.querySelector("[data-reel-play]")?.addEventListener("click", play);
+        reel.querySelector("[data-reel-toggle]")?.addEventListener("click", () => (video.paused ? play() : pause()));
+        volume?.addEventListener("input", () => (video.volume = Number(volume.value)));
+
+        const canFullscreen = fullscreenTarget.requestFullscreen || fullscreenTarget.webkitRequestFullscreen || video.webkitEnterFullscreen;
+        if (!canFullscreen && fullscreenBtn) fullscreenBtn.hidden = true;
+        fullscreenBtn?.addEventListener("click", () => {
+          const current = document.fullscreenElement || document.webkitFullscreenElement;
+          if (current) {
+            (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+          } else if (fullscreenTarget.requestFullscreen) {
+            fullscreenTarget.requestFullscreen().catch(() => {});
+          } else if (fullscreenTarget.webkitRequestFullscreen) {
+            fullscreenTarget.webkitRequestFullscreen();
+          } else if (video.webkitEnterFullscreen) {
+            video.webkitEnterFullscreen(); // iPhone only supports fullscreen on the video itself
+          }
+        });
+      }
+
+      reel.querySelector("[data-reel-prev]")?.addEventListener("click", () => go(-1));
+      reel.querySelector("[data-reel-next]")?.addEventListener("click", () => go(1));
+
+      // No save/PiP/"show controls" context menu on any reel video.
+      stage.addEventListener("contextmenu", (e) => e.preventDefault());
+
+      let startX = 0;
+      let startY = 0;
+      stage.addEventListener("touchstart", (e) => {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+      stage.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
+      }, { passive: true });
+
+      // Silent reels autoplay while visible and pause off-screen; sound reels keep playing.
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver((entries) => {
+          inView = entries[0].isIntersecting;
+          if (withSound || !reel.classList.contains("active")) return;
+          if (inView) play();
+          else pause();
+        }, { rootMargin: "200px 0px" }).observe(stage);
+      } else if (!withSound) {
+        inView = true;
+        if (reel.classList.contains("active")) play();
+      }
+
+      render(0);
+      if (withSound) reel.classList.add("is-paused");
+      reels[key] = { reel, play, pause, go, isActive: () => reel.classList.contains("active"), isInView: () => inView };
+    });
+
+    reelTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        if (tab.classList.contains("active")) return;
+        const key = tab.dataset.reelTab;
+        reelTabs.forEach((t) => {
+          t.classList.toggle("active", t === tab);
+          t.setAttribute("aria-selected", t === tab ? "true" : "false");
+        });
+        Object.entries(reels).forEach(([k, r]) => {
+          r.reel.classList.toggle("active", k === key);
+          // Only one video plays at a time; this click also unlocks playback with sound.
+          if (k === key) r.play();
+          else r.pause();
+        });
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      if (e.target.closest("input, textarea, select")) return;
+      const fullscreenEl = document.fullscreenElement || document.webkitFullscreenElement;
+      const active = Object.values(reels).find((r) => r.isActive() && (r.isInView() || (fullscreenEl && r.reel.contains(fullscreenEl))));
+      if (active) active.go(e.key === "ArrowRight" ? 1 : -1);
+    });
+  }
+
   /* ---------- Autoplay-on-view videos with click-to-unmute ---------- */
   const autoplayWraps = document.querySelectorAll(".video-autoplay-wrap");
 

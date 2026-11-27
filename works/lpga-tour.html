@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LPGA Tour — Diivoke Creative</title>
+<meta name="description" content="Diivoke's video coverage for the LPGA Tour at the Q-Series final qualifying in Mobile, Alabama: tournament frames and same-day, 1-hour turnaround reels.">
+<meta property="og:title" content="LPGA Tour — Diivoke Creative" />
+<meta property="og:description" content="Diivoke's video coverage for the LPGA Tour at the Q-Series final qualifying in Mobile, Alabama: tournament frames and same-day, 1-hour turnaround reels." />
+<meta property="og:image" content="https://diivokecreative.com/assets/images/og-share-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Diivoke Creative logo" />
+<meta property="og:url" content="https://diivokecreative.com/works/lpga-tour.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Diivoke Creative" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="LPGA Tour — Diivoke Creative" />
+<meta name="twitter:description" content="Diivoke's video coverage for the LPGA Tour at the Q-Series final qualifying in Mobile, Alabama: tournament frames and same-day, 1-hour turnaround reels." />
+<meta name="twitter:image" content="https://diivokecreative.com/assets/images/og-share-image.png" />
+<link rel="stylesheet" href="../styles.css">
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <button class="nav-menu-btn" data-menu-open>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1 4h14M1 8h14M1 12h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    Menu
+  </button>
+  <div class="nav-meta">
+    <span data-clock>Florida, USA</span>
+  </div>
+</header>
+
+<a class="nav-logo" href="../index.html"><img src="../assets/images/diivoke-logo.png" alt="Diivoke Creative"></a>
+
+<!-- ============ FULLSCREEN MENU ============ -->
+<div class="menu-overlay">
+  <div class="menu-overlay-top">
+    <button class="menu-close" data-menu-close>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Close
+    </button>
+  </div>
+  <nav class="menu-links">
+    <a href="../index.html">Home</a>
+    <a href="../work.html" class="active">Portfolio</a>
+    <a href="../reviews.html">Reviews</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+  <div class="menu-footer">
+    <span>Florida, USA</span>
+    <span>(904) 874-5707</span>
+  </div>
+</div>
+
+<!-- ============ CASE HERO ============ -->
+<section class="container case-hero">
+  <div>
+    <a class="case-back-link" href="../work.html">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 2L3 6l5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Back to Work
+    </a>
+    <img class="case-hero-logo case-hero-logo-white" src="../assets/lpga/lpga-logo.png" alt="LPGA logo">
+    <h1>LPGA Tour</h1>
+    <p class="case-hero-desc">Video coverage of the LPGA Q-Series final qualifying in Mobile, Alabama, capturing the action of the tournament.</p>
+    <div class="case-hero-meta">
+      <span>Mobile, Alabama</span>
+      <span class="sep"></span>
+      <span>Tournament Week</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIDEO SHOWCASE ============ -->
+<!-- Videos come from assets/lpga/videos.js (built by scripts/build-lpga-videos.py). -->
+<section class="container case-video-showcase">
+  <div class="video-tabs" data-reel-tabs role="tablist" aria-label="Select an LPGA video category">
+    <button type="button" class="video-tab active" role="tab" aria-selected="true" data-reel-tab="frames">Frames</button>
+    <button type="button" class="video-tab" role="tab" aria-selected="false" data-reel-tab="turnarounds">1-Hour Turnarounds</button>
+  </div>
+
+  <div class="video-reel active" data-video-reel="frames" data-reel-base="../" role="tabpanel" aria-label="Frames">
+    <div class="video-reel-stage video-reel-stage-landscape">
+      <video class="video-reel-video" muted autoplay loop playsinline preload="metadata"
+        disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"
+        data-reel-video></video>
+      <button type="button" class="photo-slideshow-arrow photo-slideshow-prev" data-reel-prev aria-label="Previous video">
+        <svg width="16" height="16" viewBox="0 0 12 12" fill="none"><path d="M8 2L3 6l5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="photo-slideshow-arrow photo-slideshow-next" data-reel-next aria-label="Next video">
+        <svg width="16" height="16" viewBox="0 0 12 12" fill="none"><path d="M4 2l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="photo-slideshow-counter" data-reel-counter></span>
+    </div>
+    <h3 class="video-tab-caption" data-reel-title></h3>
+  </div>
+
+  <div class="video-reel" data-video-reel="turnarounds" data-reel-base="../" data-reel-sound role="tabpanel" aria-label="1-Hour Turnarounds">
+    <div class="video-reel-stage video-reel-stage-portrait" data-reel-fullscreen-target>
+      <video class="video-reel-video" playsinline preload="none"
+        disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback"
+        data-reel-video></video>
+      <button type="button" class="video-reel-play" data-reel-play aria-label="Play video">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l10.5-6.5L8 5.5z" fill="currentColor"/></svg>
+      </button>
+      <button type="button" class="photo-slideshow-arrow photo-slideshow-prev" data-reel-prev aria-label="Previous video">
+        <svg width="16" height="16" viewBox="0 0 12 12" fill="none"><path d="M8 2L3 6l5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="photo-slideshow-arrow photo-slideshow-next" data-reel-next aria-label="Next video">
+        <svg width="16" height="16" viewBox="0 0 12 12" fill="none"><path d="M4 2l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="video-reel-controls">
+        <button type="button" class="video-reel-control" data-reel-toggle aria-label="Pause">
+          <svg class="icon-pause" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 2.5v9M10 2.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="icon-play" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 2v10l8-5-8-5z" fill="currentColor"/></svg>
+        </button>
+        <label class="video-reel-volume">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 5h2.5L7 2v10L3.5 9H1V5z" fill="currentColor"/><path d="M9.8 4.2a4 4 0 010 5.6M11.6 2.4a6.7 6.7 0 010 9.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <input type="range" min="0.05" max="1" step="0.05" value="1" data-reel-volume aria-label="Volume">
+        </label>
+        <span class="photo-slideshow-counter video-reel-counter-inline" data-reel-counter></span>
+        <button type="button" class="video-reel-control" data-reel-fullscreen aria-label="Fullscreen">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1.5 5V1.5H5M9 1.5h3.5V5M12.5 9v3.5H9M5 12.5H1.5V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <h3 class="video-tab-caption" data-reel-title></h3>
+  </div>
+</section>
+
+<!-- ============ CASE BODY ============ -->
+<section class="container case-body case-body-text-only">
+  <div class="case-text-col">
+    <div class="case-text-block">
+      <h2>Project Overview</h2>
+      <p>Diivoke provided video coverage for the LPGA Tour at the Q-Series final qualifying event in Mobile, Alabama.</p>
+    </div>
+
+    <hr class="case-divider">
+
+    <div class="case-text-block">
+      <h2>What Happened On Site</h2>
+      <p>We filmed throughout tournament week, delivering same-day, 1-hour turnaround reels for social alongside tournament frames.</p>
+    </div>
+
+    <hr class="case-divider">
+
+    <div class="case-text-block">
+      <h2>Final Outcome</h2>
+      <div class="case-stat">
+        <span class="case-stat-number">327,000</span>
+        <span class="case-stat-label">total views across the week</span>
+      </div>
+      <p>The content generated 327,000 total views across the week for the LPGA and the Epson Tour, the road to the LPGA.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact-section container" id="contact">
+  <svg class="world-map-bg" viewBox="0 0 1000 500" fill="none" preserveAspectRatio="xMidYMid slice">
+    <g fill="#ffffff" opacity="0.5">
+      <circle cx="120" cy="180" r="2"/><circle cx="150" cy="160" r="2"/><circle cx="180" cy="200" r="2"/>
+      <circle cx="300" cy="140" r="2"/><circle cx="330" cy="170" r="2"/><circle cx="360" cy="150" r="2"/>
+      <circle cx="500" cy="200" r="2"/><circle cx="540" cy="180" r="2"/><circle cx="580" cy="220" r="2"/>
+      <circle cx="700" cy="160" r="2"/><circle cx="740" cy="190" r="2"/><circle cx="780" cy="170" r="2"/>
+      <circle cx="850" cy="250" r="2"/><circle cx="200" cy="300" r="2"/><circle cx="450" cy="320" r="2"/>
+    </g>
+  </svg>
+
+  <div class="contact-layout">
+    <div>
+      <span class="eyebrow">Contact</span>
+      <h2 class="contact-title">Hire us!</h2>
+      <div class="contact-call">
+        <span class="contact-call-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 3h3l1.5 4L7 8.5a9 9 0 004.5 4.5L13 11.5l4 1.5v3a1.5 1.5 0 01-1.6 1.5A13 13 0 013 4.6 1.5 1.5 0 014.5 3H4z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        </span>
+        <div>
+          <div class="label">Call Us</div>
+          <div class="number">+9048745707</div>
+        </div>
+      </div>
+    </div>
+
+    <form class="contact-form" data-contact-form novalidate>
+      <div class="form-status form-status-success" data-fs-success>Thanks! Your message has been sent — we'll get back to you soon.</div>
+      <div class="form-status form-status-error" data-fs-error>Something went wrong — please try again or call us directly.</div>
+
+      <div class="form-step is-active" data-form-step="1">
+        <div class="form-group">
+          <label for="name">What's your name?</label>
+          <input type="text" id="name" name="name" placeholder="Marcus Kane" data-fs-field data-step-input required>
+          <span class="form-field-error" data-fs-error="name"></span>
+        </div>
+      </div>
+
+      <div class="form-step" data-form-step="2">
+        <div class="form-group">
+          <label for="email_or_phone">Best way to reach you? (email or phone)</label>
+          <input type="text" id="email_or_phone" name="email_or_phone" placeholder="marcus@example.com or (904) 555-0123" data-fs-field data-step-input required>
+          <span class="form-field-error" data-fs-error="email_or_phone"></span>
+        </div>
+      </div>
+
+      <div class="form-step" data-form-step="3">
+        <div class="form-group">
+          <span class="form-step-label">What service do you need?</span>
+          <div class="form-checkbox-group">
+            <label class="form-checkbox">
+              <input type="checkbox" name="service" value="Website Creation" data-fs-field>
+              <span>Website Creation</span>
+            </label>
+            <label class="form-checkbox">
+              <input type="checkbox" name="service" value="Monthly Website Management" data-fs-field>
+              <span>Monthly Website Management</span>
+            </label>
+            <label class="form-checkbox">
+              <input type="checkbox" name="service" value="Monthly Social Media Retainer" data-fs-field>
+              <span>Monthly Social Media Retainer</span>
+            </label>
+            <label class="form-checkbox">
+              <input type="checkbox" name="service" value="Video Production Services" data-fs-field>
+              <span>Video Production Services</span>
+            </label>
+          </div>
+          <span class="form-field-error" data-fs-error="service"></span>
+        </div>
+      </div>
+
+      <div class="form-step" data-form-step="4">
+        <div class="form-group">
+          <label for="location">What city and state are you in?</label>
+          <input type="text" id="location" name="location" placeholder="Gainesville, FL" data-fs-field data-step-input required>
+          <span class="form-field-error" data-fs-error="location"></span>
+        </div>
+      </div>
+
+      <div class="form-nav is-first">
+        <button type="button" class="form-back is-hidden" data-form-back>Back</button>
+        <button type="button" class="form-next" data-form-next disabled>Next</button>
+        <button type="submit" class="form-submit is-hidden" data-fs-submit-btn>Submit</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <span>&copy; 2026 Diivoke Creative. All rights reserved.</span>
+  <span>Florida, USA</span>
+</footer>
+
+<script src="../assets/lpga/videos.js"></script>
+<script src="../script.js"></script>
+</body>
+</html>
