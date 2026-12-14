@@ -713,12 +713,18 @@ document.addEventListener("DOMContentLoaded", () => {
   const reelEls = document.querySelectorAll("[data-video-reel]");
   const reelTabs = document.querySelectorAll("[data-reel-tab]");
 
-  if (reelEls.length && window.LPGA_VIDEOS) {
+  if (reelEls.length) {
     const reels = {};
 
     reelEls.forEach((reel) => {
       const key = reel.dataset.videoReel;
-      const items = window.LPGA_VIDEOS[key] || [];
+      // A reel lists its own videos in data-reel-items (JSON), or falls back to the LPGA manifest.
+      let items = [];
+      try {
+        items = reel.dataset.reelItems ? JSON.parse(reel.dataset.reelItems) : (window.LPGA_VIDEOS || {})[key] || [];
+      } catch (err) {
+        items = [];
+      }
       const video = reel.querySelector("[data-reel-video]");
       const stage = video ? video.closest(".video-reel-stage") : null;
       if (!items.length || !video || !stage) return;
@@ -730,8 +736,15 @@ document.addEventListener("DOMContentLoaded", () => {
       const volume = reel.querySelector("[data-reel-volume]");
       const fullscreenBtn = reel.querySelector("[data-reel-fullscreen]");
       const fullscreenTarget = reel.querySelector("[data-reel-fullscreen-target]") || stage;
+      const muteBtn = reel.querySelector("[data-reel-mute]");
       let index = 0;
       let inView = false;
+      let unmuted = false;
+
+      // One video: no arrows or counter, just the video and its title.
+      if (items.length < 2) {
+        reel.querySelectorAll("[data-reel-prev], [data-reel-next], [data-reel-counter]").forEach((el) => (el.hidden = true));
+      }
 
       video.muted = !withSound;
       video.defaultMuted = !withSound;
@@ -740,7 +753,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const render = (i) => {
         index = (i + items.length) % items.length;
         const item = items[index];
-        video.poster = base + item.poster;
+        if (item.poster) video.poster = base + item.poster;
+        else video.removeAttribute("poster");
         if (title) title.textContent = item.title;
         counters.forEach((c) => (c.textContent = `${index + 1} / ${items.length}`));
       };
@@ -753,7 +767,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const play = () => {
         attach();
-        video.muted = !withSound;
+        video.muted = !(withSound || unmuted);
         const attempt = video.play();
         if (attempt) {
           attempt.catch(() => {
@@ -766,6 +780,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const pause = () => video.pause();
 
       const go = (delta) => {
+        if (items.length < 2) return;
         video.pause();
         render(index + delta);
         play();
@@ -793,6 +808,15 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         });
       }
+
+      muteBtn?.addEventListener("click", () => {
+        unmuted = !unmuted;
+        video.muted = !unmuted;
+        muteBtn.classList.toggle("is-unmuted", unmuted);
+        muteBtn.setAttribute("aria-pressed", unmuted ? "true" : "false");
+        muteBtn.setAttribute("aria-label", unmuted ? "Mute video" : "Unmute video");
+        if (video.paused) play();
+      });
 
       reel.querySelector("[data-reel-prev]")?.addEventListener("click", () => go(-1));
       reel.querySelector("[data-reel-next]")?.addEventListener("click", () => go(1));
@@ -836,8 +860,9 @@ document.addEventListener("DOMContentLoaded", () => {
           t.classList.toggle("active", t === tab);
           t.setAttribute("aria-selected", t === tab ? "true" : "false");
         });
+        // Panels that aren't reels (a video grid, a photo slideshow) switch with the tabs too.
+        reelEls.forEach((el) => el.classList.toggle("active", el.dataset.videoReel === key));
         Object.entries(reels).forEach(([k, r]) => {
-          r.reel.classList.toggle("active", k === key);
           // Only one video plays at a time; this click also unlocks playback with sound.
           if (k === key) r.play();
           else r.pause();

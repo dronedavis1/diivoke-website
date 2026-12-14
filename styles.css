@@ -2541,3 +2541,24 @@ body.lightbox-open {
   .project-pager { grid-template-columns: 1fr 1fr; }
   .project-pager-all { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
 }
+
+/* Reels with a mute button: counter moves to the bottom-left */
+.video-reel-stage .video-mute-toggle + .photo-slideshow-counter {
+  right: auto;
+  left: 14px;
+}
+
+/* Single-video reels hide their arrows and counter */
+.video-reel [data-reel-prev][hidden],
+.video-reel [data-reel-next][hidden],
+.video-reel [data-reel-counter][hidden] {
+  display: none;
+}
+
+/* Phones: vertical reels fill the width at a true 9:16 instead of a fixed height */
+@media (max-width: 640px) {
+  .video-reel-stage-portrait {
+    width: 100%;
+    height: auto;
+  }
+}

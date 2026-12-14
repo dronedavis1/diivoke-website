@@ -18,7 +18,7 @@
 <meta name="twitter:title" content="Peak Pulse — Diivoke Creative" />
 <meta name="twitter:description" content="Diivoke's photo and video work for Peak Pulse — the REFL3CTION shoot, merch drops, and partnerships with Lululemon and Meldon Law." />
 <meta name="twitter:image" content="https://diivokecreative.com/assets/images/og-share-image.png" />
-<link rel="stylesheet" href="../styles.css?v=20261214a">
+<link rel="stylesheet" href="../styles.css?v=20261214b">
 <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
 </head>
 <body>
@@ -75,59 +75,67 @@
 
 <!-- ============ VIDEO SHOWCASE ============ -->
 <section class="container case-video-showcase">
-  <div class="video-tabs" data-video-category-tabs role="tablist" aria-label="Select a Peak Pulse video category">
-    <button type="button" class="video-tab active" role="tab" aria-selected="true" data-category-tab="photo-shoots">REFL3CTION</button>
-    <button type="button" class="video-tab" role="tab" aria-selected="false" data-category-tab="merch-drops">Merch</button>
-    <button type="button" class="video-tab" role="tab" aria-selected="false" data-category-tab="promotional">Promotional</button>
+  <div class="video-tabs" data-reel-tabs role="tablist" aria-label="Select a Peak Pulse video category">
+    <button type="button" class="video-tab active" role="tab" aria-selected="true" data-reel-tab="photo-shoots">REFL3CTION</button>
+    <button type="button" class="video-tab" role="tab" aria-selected="false" data-reel-tab="merch">Merch</button>
+    <button type="button" class="video-tab" role="tab" aria-selected="false" data-reel-tab="promotional">Promotional</button>
   </div>
 
-  <div class="photo-grid-section active" data-photo-grid-group="photo-shoots">
-    <div class="photo-slideshow" data-photo-slideshow data-photo-base="../" role="region" aria-roledescription="carousel" aria-label="Peak Pulse photo shoots">
-      <div class="photo-slideshow-stage" data-photo-slideshow-stage aria-live="polite"></div>
-      <button type="button" class="photo-slideshow-arrow photo-slideshow-prev" data-photo-slideshow-prev aria-label="Previous photo">
+  <div class="video-reel active" data-video-reel="photo-shoots" role="tabpanel" aria-label="REFL3CTION">
+    <div class="photo-grid-section active">
+      <div class="photo-slideshow" data-photo-slideshow data-photo-base="../" role="region" aria-roledescription="carousel" aria-label="Peak Pulse photo shoots">
+        <div class="photo-slideshow-stage" data-photo-slideshow-stage aria-live="polite"></div>
+        <button type="button" class="photo-slideshow-arrow photo-slideshow-prev" data-photo-slideshow-prev aria-label="Previous photo">
+          <svg width="16" height="16" viewBox="0 0 12 12" fill="none"><path d="M8 2L3 6l5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="photo-slideshow-arrow photo-slideshow-next" data-photo-slideshow-next aria-label="Next photo">
+          <svg width="16" height="16" viewBox="0 0 12 12" fill="none"><path d="M4 2l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="photo-slideshow-counter" data-photo-slideshow-counter></span>
+      </div>
+      <p class="video-grid-caption">Lululemon x Peak Pulse elite racing top collab, Savannah Southern Half Marathon.</p>
+    </div>
+  </div>
+
+  <div class="video-reel" data-video-reel="merch" data-reel-base="../" data-reel-items="[{&quot;title&quot;: &quot;GVILLE&quot;, &quot;src&quot;: &quot;assets/videos/peak-pulse-hoodie-video-feb-2026.mp4&quot;}, {&quot;title&quot;: &quot;TALLY&quot;, &quot;src&quot;: &quot;assets/videos/peak-pulse-tally-hoodie-video-feb-2026.mp4&quot;}]" role="tabpanel" aria-label="Merch">
+    <div class="video-reel-stage video-reel-stage-portrait">
+      <video class="video-reel-video" muted loop playsinline preload="auto"
+        disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback"
+        data-reel-video></video>
+      <button type="button" class="photo-slideshow-arrow photo-slideshow-prev" data-reel-prev aria-label="Previous video">
         <svg width="16" height="16" viewBox="0 0 12 12" fill="none"><path d="M8 2L3 6l5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <button type="button" class="photo-slideshow-arrow photo-slideshow-next" data-photo-slideshow-next aria-label="Next photo">
+      <button type="button" class="photo-slideshow-arrow photo-slideshow-next" data-reel-next aria-label="Next video">
         <svg width="16" height="16" viewBox="0 0 12 12" fill="none"><path d="M4 2l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <span class="photo-slideshow-counter" data-photo-slideshow-counter></span>
+      <button type="button" class="video-mute-toggle" data-reel-mute aria-pressed="false" aria-label="Unmute video">
+        <svg class="icon-muted" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 5h2.5L7 2v10L3.5 9H1V5z" fill="currentColor"/><path d="M9.5 4.5l4 5M13.5 4.5l-4 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        <svg class="icon-unmuted" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 5h2.5L7 2v10L3.5 9H1V5z" fill="currentColor"/><path d="M9.8 4.2a4 4 0 010 5.6M11.6 2.4a6.7 6.7 0 010 9.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </button>
+      <span class="photo-slideshow-counter" data-reel-counter></span>
     </div>
-    <p class="video-grid-caption">Lululemon x Peak Pulse elite racing top collab, Savannah Southern Half Marathon.</p>
+    <h3 class="video-tab-caption" data-reel-title></h3>
   </div>
 
-  <div class="video-sub-tabs" data-video-sub-group="merch-drops">
-    <button type="button" class="video-sub-tab active" role="tab" aria-selected="true"
-      data-video-src="../assets/videos/peak-pulse-hoodie-video-feb-2026.mp4"
-      data-video-poster="../assets/images/project-peak-pulse-hoodie-video-feb-2026-placeholder.jpg"
-      data-video-caption="GVILLE">GVILLE</button>
-    <button type="button" class="video-sub-tab" role="tab" aria-selected="false"
-      data-video-src="../assets/videos/peak-pulse-tally-hoodie-video-feb-2026.mp4"
-      data-video-poster="../assets/images/project-peak-pulse-tally-hoodie-video-feb-2026-placeholder.jpg"
-      data-video-caption="TALLY">TALLY</button>
+  <div class="video-reel" data-video-reel="promotional" data-reel-base="../" data-reel-items="[{&quot;title&quot;: &quot;LULULEMON&quot;, &quot;src&quot;: &quot;assets/videos/peak-pulse-x-lulu-store-march-2026.mp4&quot;}, {&quot;title&quot;: &quot;MELDON LAW&quot;, &quot;src&quot;: &quot;assets/videos/peak-pulse-meldon-law-ad.mp4&quot;}]" role="tabpanel" aria-label="Promotional">
+    <div class="video-reel-stage video-reel-stage-portrait">
+      <video class="video-reel-video" muted loop playsinline preload="auto"
+        disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback"
+        data-reel-video></video>
+      <button type="button" class="photo-slideshow-arrow photo-slideshow-prev" data-reel-prev aria-label="Previous video">
+        <svg width="16" height="16" viewBox="0 0 12 12" fill="none"><path d="M8 2L3 6l5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="photo-slideshow-arrow photo-slideshow-next" data-reel-next aria-label="Next video">
+        <svg width="16" height="16" viewBox="0 0 12 12" fill="none"><path d="M4 2l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="video-mute-toggle" data-reel-mute aria-pressed="false" aria-label="Unmute video">
+        <svg class="icon-muted" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 5h2.5L7 2v10L3.5 9H1V5z" fill="currentColor"/><path d="M9.5 4.5l4 5M13.5 4.5l-4 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        <svg class="icon-unmuted" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 5h2.5L7 2v10L3.5 9H1V5z" fill="currentColor"/><path d="M9.8 4.2a4 4 0 010 5.6M11.6 2.4a6.7 6.7 0 010 9.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </button>
+      <span class="photo-slideshow-counter" data-reel-counter></span>
+    </div>
+    <h3 class="video-tab-caption" data-reel-title></h3>
   </div>
-
-  <div class="video-sub-tabs" data-video-sub-group="promotional">
-    <button type="button" class="video-sub-tab active" role="tab" aria-selected="true"
-      data-video-src="../assets/videos/peak-pulse-x-lulu-store-march-2026.mp4"
-      data-video-poster="../assets/images/project-peak-pulse-x-lulu-store-march-2026-placeholder.jpg"
-      data-video-caption="LULULEMON">LULULEMON</button>
-    <button type="button" class="video-sub-tab" role="tab" aria-selected="false"
-      data-video-src="../assets/videos/peak-pulse-meldon-law-ad.mp4"
-      data-video-poster="../assets/images/project-peak-pulse-meldon-law-ad-placeholder.jpg"
-      data-video-caption="MELDON LAW">MELDON LAW</button>
-  </div>
-
-  <div class="video-tab-player-wrap video-autoplay-wrap is-hidden">
-    <video muted loop playsinline poster="../assets/images/project-peak-pulse-hoodie-video-feb-2026-placeholder.jpg" data-video-tab-player>
-      <source src="../assets/videos/peak-pulse-hoodie-video-feb-2026.mp4" type="video/mp4">
-    </video>
-    <button type="button" class="video-mute-toggle" data-video-mute-toggle aria-pressed="false" aria-label="Unmute video">
-      <svg class="icon-muted" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 5h2.5L7 2v10L3.5 9H1V5z" fill="currentColor"/><path d="M9.5 4.5l4 5M13.5 4.5l-4 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-      <svg class="icon-unmuted" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 5h2.5L7 2v10L3.5 9H1V5z" fill="currentColor"/><path d="M9.8 4.2a4 4 0 010 5.6M11.6 2.4a6.7 6.7 0 010 9.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-    </button>
-  </div>
-
-  <h3 class="video-tab-caption is-hidden" data-video-tab-caption>GVILLE</h3>
 </section>
 
 <!-- ============ CASE BODY ============ -->
@@ -259,7 +267,7 @@
   <span>Florida, USA</span>
 </footer>
 
-<script src="../assets/peak-pulse/photo-shoots/photos.js?v=20261214a"></script>
-<script src="../script.js?v=20261214a"></script>
+<script src="../assets/peak-pulse/photo-shoots/photos.js?v=20261214b"></script>
+<script src="../script.js?v=20261214b"></script>
 </body>
 </html>
