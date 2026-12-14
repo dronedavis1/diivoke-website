@@ -753,6 +753,17 @@ document.addEventListener("DOMContentLoaded", () => {
       const render = (i) => {
         index = (i + items.length) % items.length;
         const item = items[index];
+        // Per-video shape (e.g. one vertical video in a reel of wide ones).
+        if (item.shape) {
+          stage.classList.toggle("video-reel-stage-portrait", item.shape === "portrait");
+          stage.classList.toggle("video-reel-stage-landscape", item.shape !== "portrait");
+        }
+        // Per-video write-up below the player (e.g. Green Rock projects).
+        if (item.textGroup) {
+          document.querySelectorAll(".case-text-group[data-text-group]").forEach((g) =>
+            g.classList.toggle("active", g.dataset.textGroup === item.textGroup)
+          );
+        }
         if (item.poster) video.poster = base + item.poster;
         else video.removeAttribute("poster");
         if (title) title.textContent = item.title;

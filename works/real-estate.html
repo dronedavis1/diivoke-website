@@ -18,7 +18,7 @@
 <meta name="twitter:title" content="Real Estate — Diivoke Creative" />
 <meta name="twitter:description" content="Diivoke's real estate video and drone work for agents across North Florida." />
 <meta name="twitter:image" content="https://diivokecreative.com/assets/images/og-share-image.png" />
-<link rel="stylesheet" href="../styles.css?v=20261214b">
+<link rel="stylesheet" href="../styles.css?v=20261214c">
 <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
 </head>
 <body>
@@ -75,30 +75,25 @@
 
 <!-- ============ VIDEO / PHOTO SHOWCASE ============ -->
 <section class="container case-video-showcase">
-  <div class="video-tabs" data-video-category-tabs role="tablist" aria-label="Select a Real Estate agent">
-    <button type="button" class="video-tab active" role="tab" aria-selected="true"
-      data-category-tab="jennifer-sexton"
-      data-video-src="../assets/videos/jennifer-sexton-193-admiral-way.mp4"
-      data-video-poster="../assets/images/project-jennifer-sexton-placeholder.jpg"
-      data-video-caption="193 Admiral Way">Jennifer Sexton</button>
-    <button type="button" class="video-tab" role="tab" aria-selected="false"
-      data-category-tab="kara-butcher"
-      data-video-src="../assets/videos/kara-butcher-fort-white-property.mp4"
-      data-video-poster="../assets/images/project-kara-butcher-placeholder.jpg"
-      data-video-caption="Fort White Property">Kara Butcher</button>
+  <div class="video-reel active" data-video-reel="real-estate" data-reel-base="../" data-reel-items="[{&quot;title&quot;: &quot;Jennifer Sexton \u2014 193 Admiral Way&quot;, &quot;src&quot;: &quot;assets/videos/jennifer-sexton-193-admiral-way.mp4&quot;}, {&quot;title&quot;: &quot;Kara Butcher \u2014 Fort White Property&quot;, &quot;src&quot;: &quot;assets/videos/kara-butcher-fort-white-property.mp4&quot;}]" role="region" aria-label="Real Estate videos">
+    <div class="video-reel-stage video-reel-stage-portrait">
+      <video class="video-reel-video" muted loop playsinline preload="auto"
+        disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback"
+        data-reel-video></video>
+      <button type="button" class="photo-slideshow-arrow photo-slideshow-prev" data-reel-prev aria-label="Previous video">
+        <svg width="16" height="16" viewBox="0 0 12 12" fill="none"><path d="M8 2L3 6l5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="photo-slideshow-arrow photo-slideshow-next" data-reel-next aria-label="Next video">
+        <svg width="16" height="16" viewBox="0 0 12 12" fill="none"><path d="M4 2l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="video-mute-toggle" data-reel-mute aria-pressed="false" aria-label="Unmute video">
+        <svg class="icon-muted" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 5h2.5L7 2v10L3.5 9H1V5z" fill="currentColor"/><path d="M9.5 4.5l4 5M13.5 4.5l-4 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        <svg class="icon-unmuted" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 5h2.5L7 2v10L3.5 9H1V5z" fill="currentColor"/><path d="M9.8 4.2a4 4 0 010 5.6M11.6 2.4a6.7 6.7 0 010 9.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </button>
+      <span class="photo-slideshow-counter" data-reel-counter></span>
+    </div>
+    <h3 class="video-tab-caption" data-reel-title></h3>
   </div>
-
-  <div class="video-tab-player-wrap video-autoplay-wrap">
-    <video muted loop playsinline poster="../assets/images/project-jennifer-sexton-placeholder.jpg" data-video-tab-player>
-      <source src="../assets/videos/jennifer-sexton-193-admiral-way.mp4" type="video/mp4">
-    </video>
-    <button type="button" class="video-mute-toggle" data-video-mute-toggle aria-pressed="false" aria-label="Unmute video">
-      <svg class="icon-muted" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 5h2.5L7 2v10L3.5 9H1V5z" fill="currentColor"/><path d="M9.5 4.5l4 5M13.5 4.5l-4 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-      <svg class="icon-unmuted" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 5h2.5L7 2v10L3.5 9H1V5z" fill="currentColor"/><path d="M9.8 4.2a4 4 0 010 5.6M11.6 2.4a6.7 6.7 0 010 9.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-    </button>
-  </div>
-
-  <h3 class="video-tab-caption" data-video-tab-caption>193 Admiral Way</h3>
 </section>
 
 <!-- ============ CASE BODY ============ -->
@@ -229,6 +224,6 @@
   <span>Florida, USA</span>
 </footer>
 
-<script src="../script.js?v=20261214b"></script>
+<script src="../script.js?v=20261214c"></script>
 </body>
 </html>
