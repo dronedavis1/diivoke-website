@@ -18,7 +18,7 @@
 <meta name="twitter:title" content="Work | Diivoke Creative" />
 <meta name="twitter:description" content="A showcase of projects crafted with strategy, creativity, trend and precision." />
 <meta name="twitter:image" content="https://diivokecreative.com/assets/images/og-share-image.png" />
-<link rel="stylesheet" href="styles.css?v=20261127d">
+<link rel="stylesheet" href="styles.css?v=20261214a">
 <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
 </head>
 <body>
@@ -66,9 +66,15 @@
 
 <!-- ============ WORK GRID ============ -->
 <section class="section container" style="padding-top:32px;">
+  <div class="filter-bar" data-filter-bar=".work-archive-grid" role="group" aria-label="Filter projects">
+    <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" class="filter-btn" data-filter="sports" aria-pressed="false">Sports</button>
+    <button type="button" class="filter-btn" data-filter="brands" aria-pressed="false">Brands</button>
+    <button type="button" class="filter-btn" data-filter="business" aria-pressed="false">Business</button>
+  </div>
   <div class="work-archive-grid">
-    <a class="project-card project-card-scale" href="works/gfl-transfer-station.html">
-      <div class="project-tags"><span>Construction</span><span>Projects</span><span>Video Production</span></div>
+    <a class="project-card project-card-scale" href="works/gfl-transfer-station.html" data-category="business">
+      <div class="project-tags"><span>Construction</span><span>Video Production</span></div>
       <div class="project-media">
         <!-- IMAGE/VIDEO: GFL Transfer Station thumbnail -->
         <img src="assets/images/project-green-rock-logo-card.jpg" alt="Green Rock Strategies logo">
@@ -76,7 +82,7 @@
       <div class="project-footer">
         <div>
           <h3>Green Rock Strategies</h3>
-          <p>Ongoing video documentation of GFL Environmental facilities across Florida — transfer stations, recycling centers, and chemical plants.</p>
+          <p>Video documentation of environmental facilities across Florida — transfer stations, recycling centers, and chemical plants.</p>
         </div>
         <span class="project-arrow">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H5M12 4v7" stroke="currentColor" stroke-width="1.5"/></svg>
@@ -84,7 +90,7 @@
       </div>
     </a>
 
-    <a class="project-card project-card-scale" href="works/lpga-tour.html">
+    <a class="project-card project-card-scale" href="works/lpga-tour.html" data-category="sports">
       <div class="project-tags"><span>Sports</span><span>LPGA</span><span>Golf</span></div>
       <div class="project-media">
         <!-- IMAGE/VIDEO: LPGA Tour project thumbnail -->
@@ -101,7 +107,7 @@
       </div>
     </a>
 
-    <a class="project-card project-card-scale" href="works/jaguars-elite.html">
+    <a class="project-card project-card-scale" href="works/jaguars-elite.html" data-category="sports">
       <div class="project-tags"><span>Sports</span><span>Media Day</span><span>Jaguars Elite</span></div>
       <div class="project-media">
         <!-- IMAGE/VIDEO: Jaguars Elite project thumbnail -->
@@ -110,7 +116,7 @@
       <div class="project-footer">
         <div>
           <h3>Jaguars Elite</h3>
-          <p>Video coverage for Jaguars Elite — media day recaps, sponsor content, and promotional videos.</p>
+          <p>Video coverage for Jaguars Elite — interview day, media day, and an Oakley partnership.</p>
         </div>
         <span class="project-arrow">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H5M12 4v7" stroke="currentColor" stroke-width="1.5"/></svg>
@@ -118,7 +124,7 @@
       </div>
     </a>
 
-    <a class="project-card project-card-scale" href="works/hyrox-simulation.html">
+    <a class="project-card project-card-scale" href="works/hyrox-simulation.html" data-category="sports">
       <div class="project-tags"><span>Fitness</span><span>Endurance</span><span>Racing</span></div>
       <div class="project-media">
         <!-- IMAGE/VIDEO: Hyrox Simulation project thumbnail -->
@@ -135,7 +141,7 @@
       </div>
     </a>
 
-    <a class="project-card project-card-scale" href="works/athleta-power-of-she.html">
+    <a class="project-card project-card-scale" href="works/athleta-power-of-she.html" data-category="brands">
       <div class="project-tags"><span>Mock-Shoot</span><span>Commercial</span><span>Athleta</span></div>
       <div class="project-media">
         <!-- IMAGE/VIDEO: Athleta project thumbnail -->
@@ -152,7 +158,7 @@
       </div>
     </a>
 
-    <a class="project-card project-card-scale" href="works/gatorball-storybrand.html">
+    <a class="project-card project-card-scale" href="works/gatorball-storybrand.html" data-category="sports">
       <div class="project-tags"><span>Sports</span><span>Retainer</span><span>Gatorball Academy</span></div>
       <div class="project-media">
         <!-- IMAGE/VIDEO: Gatorball project thumbnail -->
@@ -169,16 +175,16 @@
       </div>
     </a>
 
-    <a class="project-card project-card-scale" href="works/real-estate.html">
-      <div class="project-tags"><span>Real Estate</span><span>Property Video</span><span>Drone Photography</span></div>
+    <a class="project-card project-card-scale" href="works/real-estate.html" data-category="business">
+      <div class="project-tags"><span>Real Estate</span><span>Property Video</span><span>Drone</span></div>
       <div class="project-media">
         <!-- IMAGE/VIDEO: Real Estate project thumbnail -->
-        <img src="assets/images/atlantic-beach-drone-01.jpg" alt="Real estate property video and drone photography">
+        <img src="assets/images/project-real-estate-card.jpg" alt="Real estate property video">
       </div>
       <div class="project-footer">
         <div>
           <h3>Real Estate</h3>
-          <p>Property walkthroughs and aerial drone photography for real estate agents across North Florida.</p>
+          <p>Property walkthroughs and aerial drone footage for real estate agents across North Florida.</p>
         </div>
         <span class="project-arrow">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H5M12 4v7" stroke="currentColor" stroke-width="1.5"/></svg>
@@ -186,8 +192,8 @@
       </div>
     </a>
 
-    <a class="project-card project-card-scale" href="works/football.html">
-      <div class="project-tags"><span>Sports</span><span>Flag Football</span><span>Tackle Football</span></div>
+    <a class="project-card project-card-scale" href="works/football.html" data-category="sports">
+      <div class="project-tags"><span>Sports</span><span>Football</span><span>Game Day</span></div>
       <div class="project-media">
         <!-- IMAGE/VIDEO: Football project thumbnail -->
         <img src="assets/images/project-football-logo-card.jpg" alt="Football logo">
@@ -195,7 +201,7 @@
       <div class="project-footer">
         <div>
           <h3>Football</h3>
-          <p>Flag and tackle football coverage across Gainesville-area leagues — hype recaps and season montages.</p>
+          <p>Football coverage across Gainesville-area programs — game-day hype, season openers, and road-trip recaps.</p>
         </div>
         <span class="project-arrow">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H5M12 4v7" stroke="currentColor" stroke-width="1.5"/></svg>
@@ -203,7 +209,7 @@
       </div>
     </a>
 
-    <a class="project-card project-card-scale" href="works/endurance-racing.html">
+    <a class="project-card project-card-scale" href="works/endurance-racing.html" data-category="sports">
       <div class="project-tags"><span>Racing</span><span>Endurance</span><span>Triathlon</span></div>
       <div class="project-media">
         <!-- IMAGE/VIDEO: Endurance Racing project thumbnail -->
@@ -212,7 +218,7 @@
       <div class="project-footer">
         <div>
           <h3>Endurance Racing</h3>
-          <p>Race-day coverage for HAX and Ironman 70.3 — pre-race hype, finish-line moments, and sponsor ads.</p>
+          <p>Ironman 70.3 race coverage in Haines City and Chattanooga, plus brand content for HAX.</p>
         </div>
         <span class="project-arrow">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H5M12 4v7" stroke="currentColor" stroke-width="1.5"/></svg>
@@ -220,24 +226,7 @@
       </div>
     </a>
 
-    <a class="project-card project-card-scale" href="works/go-primal-fitness.html">
-      <div class="project-tags"><span>Fitness</span><span>Retainer</span><span>Go Primal</span></div>
-      <div class="project-media">
-        <!-- IMAGE/VIDEO: Go Primal Fitness project thumbnail -->
-        <img src="assets/images/project-go-primal-logo-card.jpg" alt="Go Primal Fitness logo">
-      </div>
-      <div class="project-footer">
-        <div>
-          <h3>Go Primal Fitness</h3>
-          <p>Micd up coaching moments, promotional montages, and a StoryBrand film for Go Primal Fitness.</p>
-        </div>
-        <span class="project-arrow">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H5M12 4v7" stroke="currentColor" stroke-width="1.5"/></svg>
-        </span>
-      </div>
-    </a>
-
-    <a class="project-card project-card-scale" href="works/peak-pulse.html">
+    <a class="project-card project-card-scale" href="works/peak-pulse.html" data-category="brands">
       <div class="project-tags"><span>Brand</span><span>Wellness</span><span>Peak Pulse</span></div>
       <div class="project-media">
         <!-- IMAGE/VIDEO: Peak Pulse project thumbnail -->
@@ -246,7 +235,7 @@
       <div class="project-footer">
         <div>
           <h3>Peak Pulse</h3>
-          <p>Merch drop hype videos and promotional content for Peak Pulse, including a LULU store collab.</p>
+          <p>The REFL3CTION photo shoot, merch drop videos, and partnership content with Lululemon and Meldon Law.</p>
         </div>
         <span class="project-arrow">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H5M12 4v7" stroke="currentColor" stroke-width="1.5"/></svg>
@@ -254,22 +243,6 @@
       </div>
     </a>
 
-    <a class="project-card project-card-scale" href="works/gator-grails.html">
-      <div class="project-tags"><span>Merchandise</span><span>Product Photography</span><span>Gator Grails</span></div>
-      <div class="project-media">
-        <!-- IMAGE/VIDEO: Gator Grails project thumbnail -->
-        <img src="assets/images/project-gator-grails-logo-card.jpg" alt="Gator Grails logo">
-      </div>
-      <div class="project-footer">
-        <div>
-          <h3>Gator Grails</h3>
-          <p>Product photography and video content for Gator Grails, a Gainesville-based Gator merchandise brand.</p>
-        </div>
-        <span class="project-arrow">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H5M12 4v7" stroke="currentColor" stroke-width="1.5"/></svg>
-        </span>
-      </div>
-    </a>
   </div>
 </section>
 
@@ -387,6 +360,6 @@
   <span>Florida, USA</span>
 </footer>
 
-<script src="script.js?v=20261127d"></script>
+<script src="script.js?v=20261214a"></script>
 </body>
 </html>

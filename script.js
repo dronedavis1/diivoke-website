@@ -117,6 +117,82 @@ document.addEventListener("DOMContentLoaded", () => {
     menuClose.addEventListener("click", () => menuOverlay.classList.remove("open"));
   }
 
+  /* ---------- Project list: menu shortcuts + next/prev project on case pages ---------- */
+  // Single source of truth for project order. Add/remove projects here too.
+  const PROJECTS = [
+    { slug: "gfl-transfer-station", name: "Green Rock Strategies" },
+    { slug: "lpga-tour", name: "LPGA Tour" },
+    { slug: "jaguars-elite", name: "Jaguars Elite" },
+    { slug: "hyrox-simulation", name: "Hyrox Simulation" },
+    { slug: "athleta-power-of-she", name: "Athleta" },
+    { slug: "gatorball-storybrand", name: "Gatorball Baseball Academy" },
+    { slug: "real-estate", name: "Real Estate" },
+    { slug: "football", name: "Football" },
+    { slug: "endurance-racing", name: "Endurance Racing" },
+    { slug: "peak-pulse", name: "Peak Pulse" },
+  ];
+  const inWorks = /\/works\//.test(location.pathname);
+  const worksBase = inWorks ? "" : "works/";
+  const currentSlug = (location.pathname.split("/").pop() || "").replace(/\.html$/, "");
+  const currentIndex = inWorks ? PROJECTS.findIndex((p) => p.slug === currentSlug) : -1;
+
+  if (menuOverlay) {
+    const links = menuOverlay.querySelector(".menu-links");
+    if (links) {
+      const body = document.createElement("div");
+      body.className = "menu-body";
+      links.parentNode.insertBefore(body, links);
+      body.appendChild(links);
+      const list = document.createElement("div");
+      list.className = "menu-projects";
+      list.innerHTML = '<span class="menu-projects-label">Projects</span>' +
+        PROJECTS.map((p, i) =>
+          `<a href="${worksBase}${p.slug}.html"${i === currentIndex ? ' class="active"' : ""}>${p.name}</a>`
+        ).join("");
+      body.appendChild(list);
+    }
+  }
+
+  if (currentIndex !== -1) {
+    const prev = PROJECTS[(currentIndex - 1 + PROJECTS.length) % PROJECTS.length];
+    const next = PROJECTS[(currentIndex + 1) % PROJECTS.length];
+    const nav = document.createElement("nav");
+    nav.className = "container project-pager";
+    nav.setAttribute("aria-label", "More projects");
+    nav.innerHTML = `
+      <a class="project-pager-link project-pager-prev" href="${prev.slug}.html">
+        <span class="project-pager-label">Previous</span>
+        <span class="project-pager-name">${prev.name}</span>
+      </a>
+      <a class="project-pager-all" href="../work.html">All Projects</a>
+      <a class="project-pager-link project-pager-next" href="${next.slug}.html">
+        <span class="project-pager-label">Next Project</span>
+        <span class="project-pager-name">${next.name}</span>
+      </a>`;
+    const contact = document.getElementById("contact");
+    if (contact) contact.parentNode.insertBefore(nav, contact);
+  }
+
+  /* ---------- Work page category filter ---------- */
+  document.querySelectorAll("[data-filter-bar]").forEach((bar) => {
+    const grid = document.querySelector(bar.dataset.filterBar);
+    if (!grid) return;
+    const cards = Array.from(grid.querySelectorAll("[data-category]"));
+    bar.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-filter]");
+      if (!btn) return;
+      bar.querySelectorAll("[data-filter]").forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      const f = btn.dataset.filter;
+      cards.forEach((c) => {
+        c.hidden = f !== "all" && !c.dataset.category.split(" ").includes(f);
+      });
+    });
+  });
+
   /* ---------- Live clock in nav (Florida, USA - H:MM AM/PM) ---------- */
   const clockEl = document.querySelector("[data-clock]");
   function updateClock() {
